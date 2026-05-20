@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanjay Fitness Centre – Huzurnagar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── CSS VARIABLES ─────────────────────────────────────────── */
+    :root {
+      --bg:        #0e0e0e;
+      --bg2:       #151515;
+      --bg3:       #1c1c1c;
+      --accent:    #FF5722;
+      --accent2:   #ff7a4d;
+      --lime:      #CCFF00;
+      --white:     #f5f5f5;
+      --muted:     #888;
+      --border:    rgba(255,255,255,0.07);
+      --card-bg:   #191919;
+      --nav-h:     72px;
+      --radius:    12px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ─── UTILITY ───────────────────────────────────────────────── */
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(255,87,34,0.1);
+      border: 1px solid rgba(255,87,34,0.3);
+      padding: 4px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      letter-spacing: 0.01em;
+    }
+    .accent-word { color: var(--accent); }
+
+    /* ─── BUTTONS ───────────────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.12);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .btn:hover::after { opacity: 1; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(255,87,34,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(255,87,34,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.35);
+    }
+    .btn-outline:hover {
+      border-color: var(--white);
+      transform: translateY(-2px);
+    }
+    .btn-sm {
+      padding: 10px 22px;
+      font-size: 0.85rem;
+    }
+
+    /* ─── NAVBAR ────────────────────────────────────────────────── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: rgba(14,14,14,0.6);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    #navbar.scrolled {
+      background: rgba(14,14,14,0.95);
+      box-shadow: 0 2px 40px rgba(0,0,0,0.6);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .nav-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #bbb;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-auth-cluster {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-left: 8px;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: rgba(14,14,14,0.97);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 0 32px;
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #bbb;
+      padding: 12px 0;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    #home {
+      min-height: 100vh;
+      padding-top: var(--nav-h);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated grid background */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,87,34,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,87,34,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridPan 30s linear infinite;
+    }
+    @keyframes gridPan {
+      0%   { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    /* Glowing orbs */
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+    }
+    .hero-orb-1 {
+      width: 600px; height: 600px;
+      top: -200px; right: -150px;
+      background: radial-gradient(circle, rgba(255,87,34,0.18) 0%, transparent 70%);
+      animation: orbPulse 6s ease-in-out infinite;
+    }
+    .hero-orb-2 {
+      width: 400px; height: 400px;
+      bottom: -100px; left: -100px;
+      background: radial-gradient(circle, rgba(204,255,0,0.08) 0%, transparent 70%);
+      animation: orbPulse 8s ease-in-out 2s infinite;
+    }
+    @keyframes orbPulse {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50%       { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Diagonal stripe overlay */
+    .hero-stripes {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -55deg,
+        transparent,
+        transparent 80px,
+        rgba(255,255,255,0.012) 80px,
+        rgba(255,255,255,0.012) 82px
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+    .hero-eyebrow-line {
+      width: 40px; height: 2px;
+      background: var(--accent);
+    }
+    .hero-eyebrow-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .hero-headline {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3rem, 7.5vw, 6.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.0;
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+    .hero-headline .line2 { color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: #aaa;
+      max-width: 540px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 1.0s forwards;
+    }
+    .stat-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1s ease 1.5s forwards;
+    }
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .scroll-wheel {
+      width: 24px; height: 40px;
+      border: 2px solid rgba(255,255,255,0.2);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+    .scroll-wheel::before {
+      content: '';
+      width: 4px; height: 8px;
+      background: var(--accent);
+      border-radius: 2px;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      80%       { transform: translateY(14px); opacity: 0; }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* ─── ABOUT ─────────────────────────────────────────────────── */
+    #about {
+      padding: 120px 0;
+      background: var(--bg2);
+      position: relative;
+      overflow: hidden;
+    }
+    #about::before {
+      content: 'ABOUT';
+      position: absolute;
+      right: -20px; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Oswald', sans-serif;
+      font-size: 18vw;
+      font-weight: 700;
+      color: rgba(255,255,255,0.015);
+      line-height: 1;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-left .section-title { margin-bottom: 24px; }
+    .about-desc {
+      color: #aaa;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+    .about-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 36px;
+    }
+    .pillar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--bg3);
+      border-radius: 8px;
+      border-left: 3px solid var(--accent);
+      transition: var(--transition);
+    }
+    .pillar:hover {
+      background: #222;
+      transform: translateX(4px);
+    }
+    .pillar-icon {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .pillar-text strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    .pillar-text span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* About right – visual card */
+    .about-right { position: relative; }
+    .about-visual {
+      background: var(--bg3);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      position: relative;
+    }
+    .about-visual-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 60% 20%, rgba(255,87,34,0.25) 0%, transparent 60%),
+        linear-gradient(180deg, #1a1a1a 0%, #111 100%);
+    }
+    .about-visual-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 24px,
+        rgba(255,255,255,0.03) 24px,
+        rgba(255,255,255,0.03) 25px
+      );
+    }
+    .about-visual-content { position: relative; z-index: 1; }
+    .av-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      padding: 6px 14px;
+      border-radius: 4px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .av-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .av-sub { color: #999; font-size: 0.9rem; }
+    .about-floater {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 100px; height: 100px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(255,87,34,0.5);
+    }
+    .about-floater .num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .about-floater .lbl {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ─── NEW FEATURE: INTERACTIVE FITNESS CALCULATOR ────────── */
+    #calculator {
+      padding: 120px 0;
+      background: var(--bg);
+    }
+    .calc-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 48px;
+      margin-top: 40px;
+    }
+    .calc-field-group {
+      margin-bottom: 24px;
+    }
+    .calc-field-group label {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: #ccc;
+    }
+    .calc-input {
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .calc-input:focus {
+      border-color: var(--accent);
+      outline: none;
+    }
+    .calc-select {
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .calc-results {
+      background: rgba(255,87,34,0.03);
+      border: 1px dashed rgba(255,87,34,0.2);
+      border-radius: 8px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .calc-val-display {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3.5rem;
+      color: var(--lime);
+      font-weight: 700;
+      line-height: 1;
+      margin: 12px 0 4px;
+    }
+    .calc-val-lbl {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 1rem;
+      text-transform: uppercase;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── NEW FEATURE: AUTHENTICATION INTERFACE PORTALS ───────── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 8, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-surface {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,87,34,0.25);
+      border-radius: var(--radius);
+      width: 90%;
+      max-width: 440px;
+      padding: 44px 40px;
+      position: relative;
+      transform: translateY(-20px);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.8);
+    }
+    .modal-overlay.active .modal-surface {
+      transform: translateY(0);
+    }
+    .modal-dismiss {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    .modal-dismiss:hover { color: var(--accent); }
+    .modal-title { font-family: 'Oswald', sans-serif; font-size: 2.2rem; text-transform: uppercase; text-align: center; margin-bottom: 6px; }
+    .modal-subtitle { color: var(--muted); font-size: 0.9rem; text-align: center; margin-bottom: 32px; }
+    .modal-switcher { color: var(--accent); cursor: pointer; text-decoration: underline; font-weight: 500; }
+
+    /* ─── SERVICES ──────────────────────────────────────────────── */
+    #services {
+      padding: 120px 0;
+      background: var(--bg2);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .section-header .section-tag { display: block; text-align: center; }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 12px;
+      max-width: 460px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,87,34,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .service-card:hover {
+      border-color: rgba(255,87,34,0.4);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,87,34,0.2);
+    }
+    .service-card:hover::before { opacity: 1; }
+    .service-card-num {
+      position: absolute;
+      top: 20px; right: 20px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.04);
+      line-height: 1;
+    }
+    .service-icon {
+      width: 56px; height: 56px;
+      background: rgba(255,87,34,0.12);
+      border: 1px solid rgba(255,87,34,0.25);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+      transition: var(--transition);
+    }
+    .service-card:hover .service-icon {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .service-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 12px;
+    }
+    .service-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+    .service-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 20px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0;
+      transform: translateX(-8px);
+      transition: var(--transition);
+    }
+    .service-card:hover .service-arrow { opacity: 1; transform: translateX(0); }
+
+    /* ─── PRICING ───────────────────────────────────────────────── */
+    #pricing {
+      padding: 120px 0;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+    #pricing::before {
+      content: 'PLANS';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Oswald', sans-serif;
+      font-size: 22vw;
+      font-weight: 700;
+      color: rgba(255,255,255,0.015);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+    .pricing-card:hover {
+      border-color: rgba(255,87,34,0.3);
+      transform: translateY(-4px);
+    }
+    .pricing-card.popular {
+      border-color: var(--accent);
+      background: linear-gradient(145deg, #1e1e1e 0%, #191919 100%);
+      box-shadow: 0 0 0 1px var(--accent), 0 32px 80px rgba(255,87,34,0.2);
+      transform: scale(1.04);
+    }
+    .pricing-card.popular:hover { transform: scale(1.04) translateY(-4px); }
+    .popular-badge {
+      position: absolute;
+      top: 0; right: 0;
+      background: var(--accent);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 0 var(--radius) 0 var(--radius);
+    }
+    .plan-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .plan-currency {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .plan-amount {
+      font-family: 'Oswald', sans-serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .plan-period {
+      font-size: 0.85rem;
+      color: var(--muted);
+      align-self: flex-end;
+      margin-bottom: 4px;
+    }
+    .plan-type-desc {
+      font-size: 0.8rem;
+      color: var(--lime);
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+    .plan-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 28px;
+    }
+    .plan-features { list-style: none; margin-bottom: 32px; }
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      font-size: 0.9rem;
+      color: #ccc;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .plan-features li:last-child { border-bottom: none; }
+    .feat-check {
+      width: 18px; height: 18px;
+      background: rgba(255,87,34,0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.6rem;
+      color: var(--accent);
+    }
+    .feat-check.check-lime {
+      background: rgba(204,255,0,0.12);
+      color: var(--lime);
+    }
+    .plan-cta { width: 100%; display: block; text-align: center; }
+
+    /* ─── TESTIMONIALS ──────────────────────────────────────────── */
+    #testimonials {
+      padding: 120px 0;
+      background: var(--bg2);
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .testimonial-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: var(--transition);
+    }
+    .testimonial-card:hover {
+      border-color: rgba(255,87,34,0.3);
+      transform: translateY(-4px);
+    }
+    .t-quote { font-size: 2.5rem; color: var(--accent); line-height: 1; margin-bottom: 16px; }
+    .t-text { color: #bbb; font-size: 0.95rem; line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+    .t-author { display: flex; align-items: center; gap: 12px; }
+    .t-avatar {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--accent), #ff9066);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .t-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .t-role { font-size: 0.8rem; color: var(--muted); }
+    .t-stars { color: var(--accent); font-size: 0.8rem; margin-left: auto; }
+
+    /* ─── FOOTER / CONTACT ──────────────────────────────────────── */
+    #contact {
+      background: var(--bg3);
+      border-top: 1px solid var(--border);
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 48px;
+      padding: 80px 0 60px;
+    }
+    .footer-brand .nav-logo { font-size: 1.5rem; margin-bottom: 16px; display: block; }
+    .footer-brand p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 24px;
+      max-width: 260px;
+    }
+    .social-links { display: flex; gap: 10px; }
+    .social-btn {
+      width: 40px; height: 40px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .social-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .footer-col h4 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a {
+      font-size: 0.9rem;
+      color: #bbb;
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--accent); }
+    .footer-col p {
+      font-size: 0.9rem;
+      color: #bbb;
+      line-height: 1.7;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .contact-item-icon { color: var(--accent); margin-top: 2px; flex-shrink: 0; }
+    .contact-item-text { font-size: 0.9rem; color: #bbb; line-height: 1.5; }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.88rem;
+    }
+    .hours-day { color: var(--muted); }
+    .hours-time { color: #ccc; font-weight: 500; }
+
+    .footer-bottom {
+      padding: 20px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+    .footer-bottom-links { display: flex; gap: 20px; }
+    .footer-bottom-links a { font-size: 0.8rem; color: var(--muted); transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: var(--accent); }
+
+    /* ─── SECTION FADE-IN ANIMATION ────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .pricing-card.popular { transform: scale(1); }
+      .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      :root { --nav-h: 60px; }
+      .nav-links, .nav-auth-cluster { display: none; }
+      .hamburger { display: flex; }
+      .about-grid, .calc-container { grid-template-columns: 1fr; gap: 40px; padding: 24px; }
+      .about-right { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 380px; margin: 0 auto; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .hero-stats { gap: 28px; }
+    }
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .hero-ctas { flex-direction: column; }
+      .hero-ctas .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="nav-logo">Sanjay <span>Fitness</span> Centre</a>
+      
+
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#calculator">Fitness Calc</a></li>
+        <li><a href="trainers.html">Trainers</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-auth-cluster">
+        <button class="btn btn-outline btn-sm" onclick="launchOverlay('loginPortal')">Login</button>
+        <button class="btn btn-primary btn-sm" onclick="launchOverlay('registerPortal')">Join Now</button>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home"       onclick="closeMenu()">Home</a>
+    <a href="about.html"      onclick="closeMenu()">About</a>
+    <a href="#calculator" onclick="closeMenu()">Fitness Calc</a>
+    <a href="trainers.html"   onclick="closeMenu()">Trainers</a>
+    <a href="#pricing"    onclick="closeMenu()">Pricing</a>
+    <a href="#contact"    onclick="closeMenu()">Contact</a>
+    <div style="display:flex; gap:10px; margin-top:12px; width:90%;">
+      <button class="btn btn-outline btn-sm" style="flex:1; justify-content:center;" onclick="closeMenu(); launchOverlay('loginPortal')">Login</button>
+      <button class="btn btn-primary btn-sm" style="flex:1; justify-content:center;" onclick="closeMenu(); launchOverlay('registerPortal')">Join Now</button>
+    </div>
+  </div>
+
+  <section id="home">
+  <div class="hero-video-container">
+    
+    <div class="hero-video-overlay"></div>
+  </div>
+
+  <div class="hero-stripes"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <div class="hero-eyebrow-text">Sanjay Fitness Centre</div>
+      </div>
+      <h1 class="hero-headline">
+        <span class="line1">Build Your</span><br>
+        <span class="line2">Ultimate Body</span>
+      </h1>
+      <p class="hero-sub">
+        Huzurnagar's premier training facility. Expert coaching, elite equipment, and an unyielding community dedicated to your personal transformation.
+      </p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary">Start Your Journey Today</a>
+        <a href="about.html" class="btn btn-outline">Explore Programs</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">1200+</div>
+          <div class="stat-label">Members Transformed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">15+</div>
+          <div class="stat-label">Certified Coaches</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">24/7</div>
+          <div class="stat-label">Gym Access</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> 
+
+  <div class="scroll-hint">
+    <span>Scroll to Train</span>
+    <div class="scroll-wheel"></div>
+  </div>
+</section>
+
+  <section id="about">
+  <div class="container">
+    <div class="about-grid">
+      
+      <div class="about-left reveal">
+        <span class="section-tag">Meet Our Founder</span>
+        <h2 class="section-title">The Mind Behind<br><span class="accent-word">The Machine</span></h2>
+        
+        <p class="about-desc">
+          Sanjay Fitness Centre was built from raw obsession. Founded by <strong>Sanjay</strong>, an elite 20-year-old power athlete and competitive bodybuilder, our facility brings championship-level intensity straight to Huzurnagar. 
+        </p>
+        <p class="about-desc">
+          Having won numerous regional and state-level strength medals, Sanjay didn't just build a gym—he forged an environment where athletic limits are shattered daily. Whether you are stepping onto the gym floor for day one or aiming for an elite platform, you are training under proven championship guidance.
+        </p>
+
+        <div class="about-pillars">
+          <div class="pillar">
+            <div class="pillar-icon">🏅</div>
+            <div class="pillar-text">
+              <strong>Medal-Winning Pedigree</strong>
+              <span>Learn directly from a highly decorated competitive athlete</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">⚡</div>
+            <div class="pillar-text">
+              <strong>Youthful Elite Drive</strong>
+              <span>High-octane energy and up-to-date kinesiology programs</span>
+            </div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-icon">🏋️</div>
+            <div class="pillar-text">
+              <strong>Premium Setup</strong>
+              <span>Biromechanically perfect machinery curated for performance</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-right reveal">
+  <div class="about-visual">
+    
+    <img src="assets/images/sanjay.jpeg" alt="Sanjay - Founder" class="about-owner-img" />
+    
+    <div class="about-visual-content">
+      <div class="av-badge">🥇 Decorated Champion</div>
+      <div class="av-title">Sanjay<br>Kumar</div>
+      <div class="av-sub">Head Coach & Founder · 20 Yrs Old Athlete</div>
+    </div>
+  </div>
+
+  <div class="about-floater">
+    <div class="num">MANY</div>
+    <div class="lbl">Medals</div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</section>
+
+  <section id="calculator" class="reveal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Live Fitness Toolkit</span>
+        <h2 class="section-title">Calculate Your <span class="accent-word">BMR & Calories</span></h2>
+        <p class="section-sub">Analyze your baseline biological profile parameters inside our interactive tracking engine tool.</p>
+      </div>
+
+      <div class="calc-container">
+        <div class="calc-inputs-block">
+          <div class="calc-field-group">
+            <label>Gender Profile</label>
+            <select id="gymGender" class="calc-select">
+              <option value="male">Male Lifter</option>
+              <option value="female">Female Lifter</option>
+            </select>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+            <div class="calc-field-group">
+              <label>Weight (KG)</label>
+              <input type="number" id="gymWeight" class="calc-input" value="72">
+            </div>
+            <div class="calc-field-group">
+              <label>Height (CM)</label>
+              <input type="number" id="gymHeight" class="calc-input" value="176">
+            </div>
+          </div>
+          <div class="calc-field-group">
+            <label>Age Metric (Years)</label>
+            <input type="number" id="gymAge" class="calc-input" value="24">
+          </div>
+          <button class="btn btn-primary" style="width:100%;" onclick="runGymEngineCalculation()">Compute Metrics ⚡</button>
+        </div>
+
+        <div class="calc-results">
+          <div class="calc-val-lbl">Estimated Baseline BMR Profile</div>
+          <div class="calc-val-display" id="renderBMR">1,732</div>
+          <div class="calc-val-lbl" style="font-size:0.8rem; color:var(--muted); margin-bottom:24px;">Kcal/Day Baseline Metabolism</div>
+
+          <div style="height:1px; background:var(--border); width:100%; margin-bottom:24px;"></div>
+
+          <div class="calc-val-lbl">Active Training Caloric Threshold</div>
+          <div class="calc-val-display" id="renderMaintenance" style="color:var(--accent); font-size:2.6rem;">2,381</div>
+          <div class="calc-val-lbl" style="font-size:0.8rem; color:var(--muted);">Daily Kcal Multiplier to Retain Mass</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">What We Offer</span>
+        <h2 class="section-title">Our <span class="accent-word">Services</span></h2>
+        <p class="section-sub">Everything you need to crush your goals — all under one roof.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-card-num">01</div>
+          <div class="service-icon">🏋️</div>
+          <h3 class="service-name">Heavy Weight<br>Training</h3>
+          <p class="service-desc">Build raw strength with our fully-loaded free weight zone and plate-loaded machines designed for serious lifters.</p>
+          <div class="service-arrow">Learn More →</div>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-card-num">02</div>
+          <div class="service-icon">🏃</div>
+          <h3 class="service-name">Cardio &<br>Endurance</h3>
+          <p class="service-desc">Boost your stamina and burn fat with our premium treadmills, cycles, ellipticals, and cross-trainers.</p>
+          <div class="service-arrow">Learn More →</div>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-card-num">03</div>
+          <div class="service-icon">🎯</div>
+          <h3 class="service-name">Personal<br>Training</h3>
+          <p class="service-desc">One-on-one sessions tailored to your specific body, goals, and schedule — guided by our expert certified trainers.</p>
+          <div class="service-arrow">Learn More →</div>
+        </div>
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-card-num">04</div>
+          <div class="service-icon">🥗</div>
+          <h3 class="service-name">Customized<br>Diet Plans</h3>
+          <p class="service-desc">Nutrition is half the battle. Get a personalised diet plan crafted to complement your training and fuel your transformation.</p>
+          <div class="service-arrow">Learn More →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Membership Plans</span>
+        <h2 class="section-title">Simple, <span class="accent-word">Transparent</span><br>Pricing</h2>
+        <p class="section-sub">No hidden fees. Just results. Pick the plan that works for you.</p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="pricing-card reveal reveal-delay-1">
+          <div class="plan-name">Monthly</div>
+          <div class="plan-price">
+            <span class="plan-currency">₹</span>
+            <span class="plan-amount">999</span>
+            <span class="plan-period">/ mo</span>
+          </div>
+          <div class="plan-type-desc">Flexible, no commitment</div>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li><span class="feat-check">✓</span> Full Gym Access</li>
+            <li><span class="feat-check">✓</span> Cardio Equipment</li>
+            <li><span class="feat-check">✓</span> Locker Room Access</li>
+            <li><span class="feat-check">✓</span> Free Body Assessment</li>
+            <li><span class="feat-check">✓</span> Basic Workout Plan</li>
+          </ul>
+            <button onclick="window.location.href='payment.html?plan=Monthly'" class="btn btn-outline plan-cta">Get Started</button>   
+          </div>
+
+        <div class="pricing-card popular reveal reveal-delay-2">
+          <div class="popular-badge">⚡ Most Popular</div>
+          <div class="plan-name">3 Months</div>
+          <div class="plan-price">
+            <span class="plan-currency">₹</span>
+            <span class="plan-amount">2,499</span>
+            <span class="plan-period">/ qtr</span>
+          </div>
+          <div class="plan-type-desc" style="color: var(--lime);">Save ₹498 vs monthly</div>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li><span class="feat-check check-lime">✓</span> Everything in Monthly</li>
+            <li><span class="feat-check check-lime">✓</span> 2 Personal Training Sessions</li>
+            <li><span class="feat-check check-lime">✓</span> Customized Workout Plan</li>
+            <li><span class="feat-check check-lime">✓</span> Basic Diet Guidance</li>
+            <li><span class="feat-check check-lime">✓</span> Progress Tracking</li>
+            <li><span class="feat-check check-lime">✓</span> Priority Trainer Support</li>
+          </ul>
+          <button onclick="window.location.href='payment.html?plan=3Months'" class="btn btn-primary plan-cta">Join Now</button>
+        </div>
+
+        <div class="pricing-card reveal reveal-delay-3">
+          <div class="plan-name">Annual</div>
+          <div class="plan-price">
+            <span class="plan-currency">₹</span>
+            <span class="plan-amount">7,999</span>
+            <span class="plan-period">/ yr</span>
+          </div>
+          <div class="plan-type-desc">Best value – 4 months free!</div>
+          <div class="plan-divider"></div>
+          <ul class="plan-features">
+            <li><span class="feat-check">✓</span> Everything in 3-Month</li>
+            <li><span class="feat-check">✓</span> Unlimited Personal Sessions</li>
+            <li><span class="feat-check">✓</span> Full Diet Plan + Meal Prep</li>
+            <li><span class="feat-check">✓</span> Body Composition Analysis</li>
+            <li><span class="feat-check">✓</span> Supplement Guidance</li>
+            <li><span class="feat-check">✓</span> VIP Member Benefits</li>
+          </ul>
+          <button onclick="window.location.href='payment.html?plan=Annual'" class="btn btn-outline plan-cta">Get Started</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Success Stories</span>
+        <h2 class="section-title">What Our <span class="accent-word">Members</span> Say</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="t-quote">"</div>
+          <p class="t-text">Sanjay Fitness Centre completely changed my life. The trainers are incredibly motivating and the equipment is top-notch for Huzurnagar. Lost 12 kgs in 3 months!</p>
+          <div class="t-author">
+            <div class="t-avatar">RK</div>
+            <div>
+              <div class="t-name">Ravi Kumar</div>
+              <div class="t-role">Member since 2022</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="t-quote">"</div>
+          <p class="t-text">The personal training sessions are worth every rupee. My strength has doubled and I finally have a diet plan that actually works. Best gym in town!</p>
+          <div class="t-author">
+            <div class="t-avatar">PS</div>
+            <div>
+              <div class="t-name">Priya Sharma</div>
+              <div class="t-role">Member since 2023</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="t-quote">"</div>
+          <p class="t-text">Friendly atmosphere, clean facilities, and expert guidance. The 3-month plan gave me incredible value. I've recommended it to all my friends and family.</p>
+          <div class="t-author">
+            <div class="t-avatar">AV</div>
+            <div>
+              <div class="t-name">Arjun Verma</div>
+              <div class="t-role">Member since 2024</div>
+            </div>
+            <div class="t-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<section id="contact-form-section" style="padding: 60px 0; background: #191919;">
+  <div class="container" style="max-width: 600px;">
+    <h2 style="color: white; text-align: center; margin-bottom: 30px;">Get in Touch</h2>
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <input type="text" name="name" class="gym-form-input" placeholder="Your Name" required style="width: 100%; padding: 12px; margin-bottom: 15px; background: #222; border: 1px solid #444; color: white;">
+      <input type="email" name="email" class="gym-form-input" placeholder="Your Email" required style="width: 100%; padding: 12px; margin-bottom: 15px; background: #222; border: 1px solid #444; color: white;">
+      <textarea name="message" class="gym-form-input" placeholder="Your Message" required style="width: 100%; padding: 12px; margin-bottom: 15px; background: #222; border: 1px solid #444; color: white; height: 120px;"></textarea>
+      <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">Send Message</button>
+    </form>
+  </div>
+</section>
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-top">
+
+        <div class="footer-brand reveal">
+          <span class="nav-logo">Sanjay <span>Fitness</span> Centre</span>
+          <p>Your premier fitness destination in Huzurnagar. Strength, conditioning, and transformation — all in one place.</p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+            <a href="#" class="social-btn" aria-label="Facebook">📘</a>
+            <a href="#" class="social-btn" aria-label="WhatsApp">💬</a>
+            <a href="#" class="social-btn" aria-label="YouTube">▶️</a>
+          </div>
+        </div>
+
+        <div class="footer-col reveal reveal-delay-1">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col reveal reveal-delay-2">
+          <h4>Opening Hours</h4>
+          <div class="hours-row">
+            <span class="hours-day">Mon – Sat</span>
+            <span class="hours-time">5:00 AM – 10:00 AM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Mon – Sat</span>
+            <span class="hours-time">4:00 PM – 9:00 PM</span>
+          </div>
+          <div class="hours-row" style="border-bottom:none;">
+            <span class="hours-day">Sunday</span>
+            <span class="hours-time" style="color: var(--accent);">Closed</span>
+          </div>
+        </div>
+
+        <div class="footer-col reveal reveal-delay-3">
+          <h4>Contact Us</h4>
+          <div class="contact-item">
+            <span class="contact-item-icon">📍</span>
+            <span class="contact-item-text">Sanjay Fitness Centre,<br>Huzurnagar, Telangana</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">📞</span>
+            <span class="contact-item-text">+91 XXXXX XXXXX</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">✉️</span>
+            <span class="contact-item-text">info@sanjayfitnesscentre.com</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item-icon">📱</span>
+            <span class="contact-item-text">@sanjayfitnesscentre</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Sanjay Fitness Centre, Huzurnagar. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="loginPortal">
+    <div class="modal-surface">
+      <button class="modal-dismiss" onclick="dismissOverlay('loginPortal')">✕</button>
+      <h3 class="modal-title">Welcome Back</h3>
+      <p class="modal-subtitle">Log into your active hub tracking portal profile.</p>
+      <form onsubmit="interceptAuthAction(event, 'Logged inside verified credentials successfully!')">
+        <div class="calc-field-group">
+          <label>Email ID Track Address</label>
+          <input type="email" class="calc-input" placeholder="name@domain.com" required>
+        </div>
+        <div class="calc-field-group">
+          <label>Security Password</label>
+          <input type="password" class="calc-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px;">Access Portal Account ⚡</button>
+      </form>
+      <p style="font-size:0.85rem; color:var(--muted); text-align:center; margin-top:24px;">
+        New to the gym floor? <span class="modal-switcher" onclick="switchOverlays('loginPortal', 'registerPortal')">Create an Account</span>
+      </p>
+    </div>
+  </div>
+
+  
+
+  <script>
+    /* ── Sticky Navbar ── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    /* ── Mobile Menu ── */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+    });
+
+    function closeMenu() {
+      hamburger.classList.remove('active');
+      mobileMenu.classList.remove('open');
+    }
+
+    /* ── Scroll Reveal ── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer  = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ── Active Nav Link on Scroll ── */
+    const sections = document.querySelectorAll('section[id], footer[id]');
+    const navLinks  = document.querySelectorAll('.nav-links a');
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.style.color = link.getAttribute('href') === `#${id}` ? 'var(--white)' : '';
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    sections.forEach(s => navObserver.observe(s));
+
+    /* ── Modal Portal Interface Engine Scripts ── */
+    function launchOverlay(targetId) {
+      document.getElementById(targetId).classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function dismissOverlay(targetId) {
+      document.getElementById(targetId).classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    function switchOverlays(closeId, openId) {
+      dismissOverlay(closeId);
+      setTimeout(() => { launchOverlay(openId); }, 250);
+    }
+    function interceptAuthAction(e, staticNotice) {
+      e.preventDefault();
+      alert(staticNotice);
+      dismissOverlay(e.target.closest('.modal-overlay').id);
+    }
+
+    /* ── Fitness Calculator Logic (Harris-Benedict Algorithm Equations) ── */
+    function runGymEngineCalculation() {
+      const w = parseFloat(document.getElementById('gymWeight').value);
+      const h = parseFloat(document.getElementById('gymHeight').value);
+      const a = parseFloat(document.getElementById('gymAge').value);
+      const g = document.getElementById('gymGender').value;
+
+      if (!w || !h || !a) {
+        alert('Please map out balanced dimensional numeric fields.');
+        return;
+      }
+
+      let profileBMR = 0;
+      if (g === 'male') {
+        profileBMR = 88.362 + (13.397 * w) + (4.799 * h) - (5.677 * a);
+      } else {
+        profileBMR = 447.593 + (9.247 * w) + (3.098 * h) - (4.330 * a);
+      }
+
+      const activeMaintenanceKcal = profileBMR * 1.375;
+
+      document.getElementById('renderBMR').textContent = Math.round(profileBMR).toLocaleString();
+      document.getElementById('renderMaintenance').textContent = Math.round(activeMaintenanceKcal).toLocaleString();
+    }
+    
+  </script>
+</body>
+</html>

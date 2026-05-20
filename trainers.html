@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elite Trainers | Sanjay Fitness Centre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@300;400;500&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Standalone page layout layout extensions */
+    .page-hero {
+      padding: 140px 0 60px;
+      background: var(--bg3);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .trainers-page-content {
+      padding: 80px 0 120px;
+      background: var(--bg);
+    }
+    /* Enhanced grid wrapper to display cards cleanly on dedicated views */
+    .trainers-page-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 20px;
+    }
+    /* Social connection shortcuts inside the profile info cards */
+    .trainer-socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .trainer-socials a {
+      font-size: 0.85rem;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: var(--transition);
+    }
+    .trainer-socials a:hover {
+      color: var(--accent);
+    }
+    
+    /* Responsive breakpoints for clean multi-device support */
+    @media (max-width: 992px) {
+      .trainers-page-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    }
+    @media (max-width: 600px) {
+      .trainers-page-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">Sanjay<span>Fitness</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="index.html#services">Services</a>
+        <a href="trainers.html" class="active" style="color: var(--accent);">Trainers</a>
+        <a href="index.html#pricing">Memberships</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-hero">
+    <div class="container">
+      <span class="section-tag">Championship Guidance</span>
+      <h1 class="section-title">The <span class="accent-word">Iron Roster</span></h1>
+      <p style="color: var(--muted); margin-top: 10px; max-width: 500px; margin-left: auto; margin-right: auto;">
+        Train under state medalists and certified kinesiology coaches dedicated to shattering your genetic boundaries.
+      </p>
+    </div>
+  </header>
+
+  <main class="trainers-page-content">
+    <div class="container">
+      <div class="trainers-page-grid">
+        
+        <div class="trainer-card">
+          <div class="trainer-img-wrapper">
+            <img src="assets/images/sanjay.jpeg" alt="Sanjay Kumar" class="trainer-img" />
+          </div>
+          <div class="trainer-info">
+            <span class="trainer-role">Founder &amp; Head Coach</span>
+            <h3 class="trainer-name">Sanjay Kumar</h3>
+            <p class="trainer-bio">
+              Competitive bodybuilder and multi-time state strength medalist. Specializes in biomechanical execution blueprints, contest preparation, and elite powerbuilding programs.
+            </p>
+            <div class="trainer-socials">
+              <a href="https://www.instagram.com/fit_sanjay_king_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">📸 Instagram</a>
+              <a href="https://www.instagram.com/fit_sanjay_king_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">⚡ Connect</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trainer-card">
+          <div class="trainer-img-wrapper">
+            <img src="assets/images/raj.jpeg" alt="Strength Coach" class="trainer-img" />
+          </div>
+          <div class="trainer-info">
+            <span class="trainer-role">Elite Strength Coach</span>
+            <h3 class="trainer-name">Vikram Singh</h3>
+            <p class="trainer-bio">
+              Certified sports nutritionist and powerlifting technician. Expert in compound movement optimization, structural hypertrophy, and functional strength conditioning models.
+            </p>
+            <div class="trainer-socials">
+              <a href="#" target="_blank">📸 Instagram</a>
+              <a href="#" target="_blank">⚡ Connect</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="trainer-card">
+          <div class="trainer-img-wrapper">
+            <img src="assets/images/srinu.jpeg" alt="Trainer Srinu" class="trainer-img" />
+          </div>
+          <div class="trainer-info">
+            <span class="trainer-role">Functional Conditioning</span>
+            <h3 class="trainer-name">Srinu</h3>
+            <p class="trainer-bio">
+              Specialist in high-intensity metabolic conditioning, athletic agility frameworks, and rapid body transformations tailored for lifestyle sustainability.
+            </p>
+            <div class="trainer-socials">
+              <a href="https://www.instagram.com/fitsrinu/" target="_blank">📸 Instagram</a>
+              <a href="https://www.instagram.com/fitsrinu/" target="_blank">⚡ Connect</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      
+      <div style="text-align: center; margin-top: 60px;">
+        <p style="color: var(--muted); margin-bottom: 20px; font-size: 0.95rem;">Want to consult with a specific coach regarding your target goal metrics?</p>
+        <a href="index.html#contact" class="btn btn-primary">Book Free Consultation Session</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Sanjay Fitness Centre. All Rights Reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="index.html">Back to Homepage</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

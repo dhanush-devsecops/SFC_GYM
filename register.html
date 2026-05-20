@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Join Membership – Sanjay Fitness Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-split-container">
+    
+    <div class="auth-visual-side" style="background-image: url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1200');">
+      <div class="auth-visual-content">
+        <span class="auth-visual-tag">Start Your Transformation</span>
+        <h2 class="auth-visual-quote">Excuses don't burn calories. Join today, rule tomorrow.</h2>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-form-container">
+        <div class="auth-tabs">
+          <button class="auth-tab-btn" onclick="window.location.href='login.html'">Sign In</button>
+          <button class="auth-tab-btn active">Register</button>
+        </div>
+
+        <form id="regForm" onsubmit="handleRegistration(event)">
+          <div class="gym-input-wrapper">
+            <label class="gym-input-label">Full Name</label>
+            <input type="text" id="regName" class="gym-form-input" placeholder="Your full name" required autocomplete="name">
+          </div>
+
+          <div class="gym-input-wrapper">
+            <label class="gym-input-label">Email Address</label>
+            <input type="email" class="gym-form-input" placeholder="name@domain.com" required autocomplete="email">
+          </div>
+
+          <div class="gym-input-wrapper">
+            <label class="gym-input-label">Create Password</label>
+            <input type="password" class="gym-form-input" placeholder="Minimum 8 characters" minlength="8" required autocomplete="new-password">
+          </div>
+
+          <div class="gym-checkbox-row" style="justify-content: flex-start;">
+            <label class="gym-checkbox-label">
+              <input type="checkbox" required> I agree to the Gym Liability Waiver & Terms
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            Claim My Gym Membership 💪
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function handleRegistration(event) {
+      event.preventDefault(); // Prevents the default form behavior
+      
+      // Get the name entered by the user
+      const name = document.getElementById('regName').value;
+      
+      // Redirect to payment page, sending the name in the URL
+      window.location.href = `payment.html?name=${encodeURIComponent(name)}`;
+    }
+  </script>
+
+</body>
+</html>

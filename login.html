@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Member Login – Sanjay Fitness Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-body">
+
+  <div class="auth-split-container">
+    
+    <div class="auth-visual-side" style="background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200');">
+      <div class="auth-visual-content">
+        <span class="auth-visual-tag">Welcome Back Athlete</span>
+        <h2 class="auth-visual-quote">Your accountability starts the moment you step in.</h2>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-nav-back">
+        <a href="index.html">← Back to Home</a>
+      </div>
+
+      <div class="auth-form-card">
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active">Sign In</button>
+          <button class="auth-tab-btn" onclick="window.location.href='register.html'">Register</button>
+        </div>
+
+        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Securely logging into your fitness profile...');">
+          <div class="gym-input-wrapper">
+            <label class="gym-input-label">Registered Email</label>
+            <input type="email" class="gym-form-input" placeholder="name@domain.com" required autocomplete="username">
+          </div>
+
+          <div class="gym-input-wrapper">
+            <label class="gym-input-label">Password</label>
+            <input type="password" class="gym-form-input" placeholder="••••••••" required autocomplete="current-password">
+          </div>
+
+          <div class="gym-checkbox-row">
+            <label class="gym-checkbox-label">
+              <input type="checkbox"> Remember session
+            </label>
+            <a href="#" class="gym-forgot-link" onclick="alert('Password reset workflow simulated.');">Forgot Password?</a>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            Enter Member Dashboard ⚡
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

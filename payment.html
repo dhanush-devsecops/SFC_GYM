@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Complete Payment | Sanjay Fitness Centre</title>
+  <style>
+    body { background: #0e0e0e; color: #fff; font-family: 'Barlow', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+    .payment-card { background: #191919; padding: 40px; border-radius: 12px; border: 1px solid #FF5722; width: 100%; max-width: 400px; }
+    .gym-form-input { width: 100%; padding: 10px; margin: 10px 0; background: #222; border: 1px solid #444; color: white; border-radius: 4px; }
+    .btn-pay { display: block; width: 100%; padding: 15px; background: #FF5722; color: white; text-align: center; border-radius: 6px; font-weight: 700; margin-top: 20px; text-decoration: none;}
+  </style>
+</head>
+<body>
+
+  <div class="payment-card">
+    <h2>User Details</h2>
+    <div id="dataForm">
+      <input type="text" id="inName" class="gym-form-input" placeholder="Your Name">
+      
+      <select id="inPlan" class="gym-form-input">
+        <option value="Monthly">Monthly Plan</option>
+        <option value="3 Months">3 Months Plan</option>
+        <option value="Annual">Annual Plan</option>
+      </select>
+      
+      <select id="inTrainer" class="gym-form-input">
+        <option value="Srinu">Trainer: Srinu</option>
+        <option value="Ravi">Trainer: Ravi</option>
+        <option value="Anil">Trainer: Anil</option>
+        <option value="General">Trainer: General</option>
+      </select>
+      
+      <button onclick="generateLink()" class="btn-pay">Generate User</button>
+    </div>
+
+    <div id="finalAction" style="display:none; text-align:center;">
+      <p>Ready to complete your payment?</p>
+      <a href="#" id="waLink" class="btn-pay">Start With WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    function generateLink() {
+      const name = document.getElementById('inName').value;
+      const plan = document.getElementById('inPlan').value;
+      const trainer = document.getElementById('inTrainer').value;
+
+      if (!name) { alert("Please enter your name"); return; }
+
+      const message = `Hi, I am ${name}. I want to pay for the ${plan} with ${trainer}.`;
+      document.getElementById('waLink').href = `https://wa.me/919491702710?text=${encodeURIComponent(message)}`;
+      
+      document.getElementById('dataForm').style.display = 'none';
+      document.getElementById('finalAction').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
