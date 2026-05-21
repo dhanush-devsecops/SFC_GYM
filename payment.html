@@ -2,56 +2,88 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Complete Payment | Sanjay Fitness Centre</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Elite Membership | Sanjay Fitness Centre</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;700&display=swap" rel="stylesheet" />
   <style>
-    body { background: #0e0e0e; color: #fff; font-family: 'Barlow', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
-    .payment-card { background: #191919; padding: 40px; border-radius: 12px; border: 1px solid #FF5722; width: 100%; max-width: 400px; }
-    .gym-form-input { width: 100%; padding: 10px; margin: 10px 0; background: #222; border: 1px solid #444; color: white; border-radius: 4px; }
-    .btn-pay { display: block; width: 100%; padding: 15px; background: #FF5722; color: white; text-align: center; border-radius: 6px; font-weight: 700; margin-top: 20px; text-decoration: none;}
+    :root { --accent: #FF5722; --bg: #0a0a0a; --card: #141414; }
+    body { background: var(--bg); color: #fff; font-family: 'Barlow', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .payment-card { background: var(--card); padding: 40px; border-radius: 20px; border: 1px solid #333; width: 100%; max-width: 450px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    h2 { font-size: 1.8rem; margin-bottom: 20px; text-transform: uppercase; color: #fff; }
+    .gym-form-input { width: 100%; padding: 15px; margin: 10px 0; background: #1a1a1a; border: 1px solid #333; color: white; border-radius: 8px; box-sizing: border-box; transition: 0.3s; }
+    .gym-form-input:focus { border-color: var(--accent); outline: none; }
+    .price-tag { font-size: 1.5rem; color: var(--accent); font-weight: 700; margin: 20px 0; display: block; }
+    .btn-pay { display: block; width: 100%; padding: 18px; background: var(--accent); color: white; text-align: center; border-radius: 8px; font-weight: 700; border: none; cursor: pointer; text-decoration: none; transition: 0.3s; }
+    .btn-pay:hover { filter: brightness(1.2); }
   </style>
 </head>
 <body>
 
   <div class="payment-card">
-    <h2>User Details</h2>
     <div id="dataForm">
-      <input type="text" id="inName" class="gym-form-input" placeholder="Your Name">
+      <h2>Join The Elite</h2>
+      <input type="text" id="inName" class="gym-form-input" placeholder="Full Name">
+      <input type="tel" id="inPhone" class="gym-form-input" placeholder="WhatsApp Number">
       
-      <select id="inPlan" class="gym-form-input">
-        <option value="Monthly">Monthly Plan</option>
-        <option value="3 Months">3 Months Plan</option>
-        <option value="Annual">Annual Plan</option>
+      <select id="inPlan" class="gym-form-input" onchange="updatePrice()">
+        <option value="Monthly" data-price="₹1,500">Monthly Plan (₹1,500)</option>
+        <option value="3 Months" data-price="₹4,000">3 Months Plan (₹4,000)</option>
+        <option value="Annual" data-price="₹12,000">Annual Plan (₹12,000)</option>
       </select>
       
       <select id="inTrainer" class="gym-form-input">
-        <option value="Srinu">Trainer: Srinu</option>
-        <option value="Ravi">Trainer: Ravi</option>
-        <option value="Anil">Trainer: Anil</option>
-        <option value="General">Trainer: General</option>
+        <option value="General">General Training</option>
+        <option value="Sanjay">Personal Trainer: Sanjay</option>
+        <option value="Srinu">Personal Trainer: Srinu</option>
+        <option value="Ravi">Personal Trainer: Ravi</option>
       </select>
-      
-      <button onclick="generateLink()" class="btn-pay">Generate User</button>
+
+      <span id="displayPrice" class="price-tag">Total: ₹1,500</span>
+      <button onclick="generateLink()" class="btn-pay">Proceed to WhatsApp</button>
     </div>
 
-    <div id="finalAction" style="display:none; text-align:center;">
-      <p>Ready to complete your payment?</p>
-      <a href="#" id="waLink" class="btn-pay">Start With WhatsApp</a>
-    </div>
+    <div id="finalAction" style="display:none; text-align:center;"></div>
   </div>
 
   <script>
+    function updatePrice() {
+      const select = document.getElementById('inPlan');
+      document.getElementById('displayPrice').innerText = "Total: " + select.options[select.selectedIndex].dataset.price;
+    }
+
     function generateLink() {
       const name = document.getElementById('inName').value;
+      const phone = document.getElementById('inPhone').value;
       const plan = document.getElementById('inPlan').value;
       const trainer = document.getElementById('inTrainer').value;
+      const price = document.getElementById('displayPrice').innerText;
 
-      if (!name) { alert("Please enter your name"); return; }
+      if (!name || !phone) { 
+        alert("Please enter your name and phone number"); 
+        return; 
+      }
 
-      const message = `Hi, I am ${name}. I want to pay for the ${plan} with ${trainer}.`;
-      document.getElementById('waLink').href = `https://wa.me/919491702710?text=${encodeURIComponent(message)}`;
-      
+      // Hide the form and show the digital receipt
       document.getElementById('dataForm').style.display = 'none';
       document.getElementById('finalAction').style.display = 'block';
+      
+      document.getElementById('finalAction').innerHTML = `
+        <h2 style="color:var(--accent);">Enrollment Confirmed</h2>
+        <div style="background:#1a1a1a; padding:20px; border-radius:10px; border:1px solid #333; text-align:left; margin: 20px 0;">
+          <p style="margin:5px 0;"><strong>Name:</strong> ${name}</p>
+          <p style="margin:5px 0;"><strong>Phone:</strong> ${phone}</p>
+          <p style="margin:5px 0;"><strong>Plan:</strong> ${plan}</p>
+          <p style="margin:5px 0;"><strong>Trainer:</strong> ${trainer}</p>
+          <hr style="border:0; border-top:1px solid #333; margin:15px 0;">
+          <p style="margin:5px 0; font-size:1.2rem; color:var(--accent);"><strong>${price}</strong></p>
+        </div>
+        <p style="font-size:0.9rem; color:#aaa; margin-bottom:20px;">Click below to send this request to Coach Sanjay.</p>
+        <a href="#" id="waLink" class="btn-pay">SEND TO COACH SANJAY</a>
+      `;
+      
+      // Generate the WhatsApp link
+      const message = `*New Enrollment Request*\n\nName: ${name}\nPhone: ${phone}\nPlan: ${plan}\nTrainer: ${trainer}\n${price}\n\nPlease confirm my slot.`;
+      document.getElementById('waLink').href = `https://wa.me/919344729162?text=${encodeURIComponent(message)}`;
     }
   </script>
 </body>
