@@ -4,100 +4,1628 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Our Vision | Sanjay Fitness Centre</title>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@300;400;500&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
   <style>
-    /* Custom spacing rule specifically for standalone pages */
-    .page-hero {
-      padding: 140px 0 60px;
-      background: var(--bg3);
+    :root {
+      --accent: #ff4d00;
+      --accent2: #ff8c00;
+      --bg: #050508;
+      --bg2: #0a0a12;
+      --bg3: #0d0d18;
+      --border: rgba(255,77,0,0.2);
+      --muted: #888;
+      --text: #e8e8f0;
+      --gold: #d4a017;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      position: fixed;
+      width: 12px; height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.1s ease;
+      mix-blend-mode: difference;
+    }
+    .cursor-trail {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transition: all 0.25s ease;
+      opacity: 0.5;
+    }
+
+    /* CANVAS - Particle Field */
+    #particle-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 20px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(5,5,8,0.7);
+      backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 40px; list-style: none; }
+    .nav-links a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width 0.3s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+    .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
+      overflow: hidden;
     }
-    .about-page-content {
-      padding: 80px 0;
+
+    /* 3D ROTATING RING */
+    .ring-container {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 600px;
+      perspective: 1200px;
+      pointer-events: none;
     }
-    .vision-card { 
-      background: rgba(255,255,255,0.03); 
-      padding: 30px; 
-      border-left: 4px solid var(--accent); 
-      margin-top: 30px; 
+    .ring {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 100%; height: 100%;
+      transform-style: preserve-3d;
+      animation: ringRotate 20s linear infinite;
+    }
+    .ring-inner {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 80%; height: 80%;
+      transform-style: preserve-3d;
+      animation: ringRotate 15s linear infinite reverse;
+    }
+    .ring-face {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+    .ring-face:nth-child(1) { transform: translate(-50%,-50%) rotateX(70deg); border-color: rgba(255,77,0,0.3); }
+    .ring-face:nth-child(2) { transform: translate(-50%,-50%) rotateY(70deg); border-color: rgba(255,77,0,0.15); }
+    .ring-face:nth-child(3) { transform: translate(-50%,-50%) rotateZ(45deg) rotateX(70deg); border-color: rgba(255,140,0,0.2); }
+    @keyframes ringRotate {
+      from { transform: rotateX(20deg) rotateY(0deg); }
+      to   { transform: rotateX(20deg) rotateY(360deg); }
+    }
+
+    /* SCAN LINE */
+    .scanline {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      animation: scan 4s linear infinite;
+      opacity: 0.6;
+      z-index: 2;
+    }
+    @keyframes scan {
+      from { top: 0; }
+      to   { top: 100%; }
+    }
+
+    /* HERO CONTENT */
+    .hero-content {
+      position: relative;
+      z-index: 5;
+    }
+    .hero-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 6px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+    }
+    .hero-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 0.9;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+    .hero-title .accent { color: var(--accent); display: block; }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-top: 20px;
+      letter-spacing: 3px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.7s forwards;
+    }
+    .glitch {
+      position: relative;
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+    }
+    .glitch::before {
+      color: #0ff;
+      clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%);
+      animation: glitch1 3s infinite;
+      opacity: 0.5;
+    }
+    .glitch::after {
+      color: var(--accent);
+      clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+      animation: glitch2 3s infinite;
+      opacity: 0.5;
+    }
+    @keyframes glitch1 {
+      0%,90%,100% { transform: translate(0); }
+      92% { transform: translate(-3px, 1px); }
+      94% { transform: translate(3px,-1px); }
+    }
+    @keyframes glitch2 {
+      0%,90%,100% { transform: translate(0); }
+      91% { transform: translate(3px, 2px); }
+      95% { transform: translate(-3px,-1px); }
+    }
+
+    .scroll-cta {
+      position: absolute;
+      bottom: 40px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s forwards;
+    }
+    .scroll-cta span {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      color: var(--muted);
+    }
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: 0.3; transform: scaleY(0.5); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* STATS STRIP */
+    .stats-strip {
+      position: relative;
+      z-index: 1;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0;
+      overflow: hidden;
+    }
+    .stats-inner {
+      display: flex;
+      justify-content: space-around;
+    }
+    .stat-item {
+      padding: 40px 60px;
+      text-align: center;
+      border-right: 1px solid var(--border);
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 0;
+      background: rgba(255,77,0,0.06);
+      transition: height 0.4s;
+    }
+    .stat-item:hover::before { height: 100%; }
+    .stat-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: var(--muted);
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* MAIN SECTIONS */
+    main { position: relative; z-index: 1; }
+
+    .section { padding: 120px 60px; }
+
+    .section-tag {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+    .accent-word { color: var(--accent); }
+
+    /* ABOUT GRID */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .about-desc {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #aaa;
+      margin-top: 20px;
+    }
+
+    /* 3D FOUNDER CARD */
+    .founder-3d-wrap {
+      perspective: 1000px;
+    }
+    .founder-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease;
+      border-radius: 4px;
+    }
+    .founder-card-inner {
+      background: linear-gradient(135deg, #0d0d18, #050508);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+    .founder-card-inner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    }
+    .founder-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      filter: saturate(0.7) contrast(1.1);
+      display: block;
+      transition: filter 0.4s;
+    }
+    .founder-card-inner:hover .founder-img { filter: saturate(1) contrast(1.05); }
+    .founder-card-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 40px 30px 30px;
+      background: linear-gradient(to top, rgba(5,5,8,0.98) 0%, rgba(5,5,8,0.6) 60%, transparent 100%);
+    }
+    .founder-badge {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      background: rgba(255,77,0,0.1);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      display: inline-block;
+      margin-bottom: 10px;
+    }
+    .founder-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .founder-title { font-size: 0.9rem; color: var(--muted); margin-top: 5px; }
+    .holo-tag {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: rgba(255,77,0,0.1);
+      border: 1px solid var(--accent);
+      padding: 6px 14px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      animation: holoPulse 2s ease-in-out infinite;
+    }
+    @keyframes holoPulse {
+      0%,100% { box-shadow: 0 0 10px rgba(255,77,0,0.3); }
+      50% { box-shadow: 0 0 25px rgba(255,77,0,0.7); }
+    }
+
+    /* VISION BLOCK */
+    .vision-block {
+      margin-top: 40px;
+      padding: 30px;
+      background: rgba(255,77,0,0.04);
+      border-left: 3px solid var(--accent);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .vision-block::after {
+      content: '"';
+      position: absolute;
+      right: 20px; top: -20px;
+      font-family: 'Orbitron', monospace;
+      font-size: 8rem;
+      color: rgba(255,77,0,0.06);
+      font-weight: 900;
+      pointer-events: none;
+    }
+    .vision-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .vision-quote {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #ccc;
+      font-style: italic;
+    }
+    .vision-author {
+      margin-top: 16px;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 2px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      margin-top: 40px;
+      padding: 16px 48px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: rgba(255,255,255,0.15);
+      transition: left 0.3s;
+    }
+    .btn-primary:hover::before { left: 0; }
+    .btn-primary:hover {
+      box-shadow: 0 0 30px rgba(255,77,0,0.5);
+      transform: translateY(-2px);
+    }
+
+    /* PHILOSOPHY SECTION */
+    .philosophy-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .philosophy-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .philo-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .pillar {
+      padding: 50px 40px;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .pillar:hover { transform: translateY(-8px); z-index: 2; }
+    .pillar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at top, rgba(255,77,0,0.08) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .pillar:hover::before { opacity: 1; }
+    .pillar-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(255,77,0,0.08);
+      line-height: 1;
+      position: absolute;
+      top: 20px; right: 20px;
+    }
+    .pillar-icon {
+      width: 56px; height: 56px;
+      background: rgba(255,77,0,0.1);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      clip-path: polygon(4px 0%, 100% 0%, calc(100% - 4px) 100%, 0% 100%);
+    }
+    .pillar-icon svg { width: 28px; height: 28px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+    .pillar-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .pillar-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.7; }
+    .pillar-line {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width 0.4s ease;
+    }
+    .pillar:hover .pillar-line { width: 100%; }
+
+    /* TIMELINE */
+    .timeline-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 120px 60px;
+    }
+    .timeline-header { text-align: center; margin-bottom: 80px; }
+    .timeline {
+      position: relative;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+    }
+    .t-item {
+      display: flex;
+      gap: 60px;
+      align-items: flex-start;
+      margin-bottom: 60px;
+      position: relative;
+    }
+    .t-item:nth-child(even) { flex-direction: row-reverse; }
+    .t-item:nth-child(even) .t-content { text-align: right; }
+    .t-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px; height: 14px;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      border-radius: 50%;
+      box-shadow: 0 0 20px var(--accent);
+      top: 6px;
+    }
+    .t-content { flex: 1; }
+    .t-year {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 3px;
+      margin-bottom: 8px;
+    }
+    .t-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .t-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+    .t-spacer { flex: 1; }
+
+    /* TECH SPECS */
+    .tech-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+    }
+    .tech-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .tech-header { margin-bottom: 40px; }
+    .spec-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .spec-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+      width: 180px;
+      flex-shrink: 0;
+    }
+    .spec-bar-wrap {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 0;
+      overflow: hidden;
+    }
+    .spec-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0;
+      transition: width 1.5s cubic-bezier(0.23,1,0.32,1);
+      position: relative;
+    }
+    .spec-bar::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 12px var(--accent2);
+    }
+    .spec-val {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      width: 40px;
+      text-align: right;
+    }
+
+    /* HOLOGRAPHIC DISPLAY */
+    .holo-display {
+      position: relative;
+      perspective: 800px;
+    }
+    .holo-box {
+      background: linear-gradient(135deg, rgba(13,13,24,0.9), rgba(5,5,8,0.9));
+      border: 1px solid var(--border);
+      padding: 40px;
+      transform: rotateY(-8deg) rotateX(4deg);
+      position: relative;
+      transition: transform 0.5s ease;
+    }
+    .holo-box:hover {
+      transform: rotateY(0deg) rotateX(0deg);
+    }
+    .holo-box::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    }
+    .holo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+    }
+    .holo-cell {
+      background: rgba(255,77,0,0.03);
+      border: 1px solid rgba(255,77,0,0.08);
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+    .holo-cell-num {
+      font-family: 'Orbitron', monospace;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .holo-cell-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .scan-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,77,0,0.4), transparent);
+      animation: scanBox 3s linear infinite;
+    }
+    @keyframes scanBox {
+      from { top: 0; }
+      to   { top: 100%; }
+    }
+
+    /* ── AWARDS SECTION ──────────────────────────────────── */
+    .awards-section {
+      position: relative;
+      z-index: 1;
+      padding: 120px 60px;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+    .awards-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .awards-count-badge {
+      display: inline-block;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 4px;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 6px 18px;
+      margin-bottom: 20px;
+      background: rgba(255,77,0,0.05);
+    }
+    /* Horizontal scrolling track */
+    .awards-track-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .awards-track-wrap::before,
+    .awards-track-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 80px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .awards-track-wrap::before { left: 0;  background: linear-gradient(to right, var(--bg), transparent); }
+    .awards-track-wrap::after  { right: 0; background: linear-gradient(to left,  var(--bg), transparent); }
+
+    .awards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* Individual award card */
+    .award-card {
+      position: relative;
+      background: linear-gradient(160deg, #0d0d1a 0%, #070710 100%);
+      border: 1px solid rgba(255,77,0,0.15);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.23,1,0.32,1),
+                  border-color 0.4s, box-shadow 0.4s;
+      cursor: default;
+    }
+    .award-card:hover {
+      transform: translateY(-10px) scale(1.01);
+      border-color: var(--accent);
+      box-shadow: 0 20px 60px rgba(255,77,0,0.2), 0 0 0 1px rgba(255,77,0,0.1);
+    }
+    /* top accent line */
+    .award-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.4s;
+    }
+    .award-card:hover::before { opacity: 1; }
+
+    /* RANK badge — top-left */
+    .award-rank {
+      position: absolute;
+      top: 14px; left: 14px;
+      z-index: 5;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 2px;
+      padding: 4px 10px;
+      text-transform: uppercase;
+    }
+    .award-rank.gold   { background: rgba(212,160,23,0.15); border:1px solid rgba(212,160,23,0.5); color: #d4a017; }
+    .award-rank.silver { background: rgba(180,180,180,0.1); border:1px solid rgba(180,180,180,0.4); color: #c0c0c0; }
+    .award-rank.bronze { background: rgba(180,90,30,0.15);  border:1px solid rgba(180,90,30,0.5);  color: #cd7f32; }
+    .award-rank.place  { background: rgba(255,77,0,0.1);    border:1px solid var(--border);         color: var(--accent); }
+
+    /* Photo area */
+    .award-photo {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      object-position: center top;
+      filter: saturate(0.85) contrast(1.05);
+      transition: filter 0.4s, transform 0.6s;
+      display: block;
+    }
+    .award-card:hover .award-photo {
+      filter: saturate(1.1) contrast(1.08);
+      transform: scale(1.03);
+    }
+
+    /* Clip mask on photo so overlay bleeds in */
+    .award-photo-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .award-photo-wrap::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 50%;
+      background: linear-gradient(to top, #070710, transparent);
+      pointer-events: none;
+    }
+
+    /* Info area */
+    .award-info {
+      padding: 20px 24px 24px;
+    }
+    .award-year {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .award-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .award-meta {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+      letter-spacing: 1px;
+      line-height: 1.7;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      padding-top: 12px;
+      margin-top: 4px;
+    }
+    .award-meta span {
+      display: block;
+    }
+    .award-meta .highlight {
+      color: var(--accent2);
+      font-weight: 600;
+    }
+    /* shimmer scan on hover */
+    .award-scan {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,77,0,0.5), transparent);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .award-card:hover .award-scan {
+      opacity: 1;
+      animation: awardScan 1.5s linear infinite;
+    }
+    @keyframes awardScan {
+      from { top: 0; }
+      to   { top: 100%; }
+    }
+
+    /* FOOTER */
+    footer {
+      position: relative;
+      z-index: 1;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 40px 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copy {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+    }
+    .footer-link {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      text-decoration: none;
+      transition: opacity 0.3s;
+    }
+    .footer-link:hover { opacity: 0.7; }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* CORNER DECORATIONS */
+    .corner-deco {
+      position: absolute;
+      width: 20px; height: 20px;
+    }
+    .corner-deco.tl { top: 0; left: 0; border-top: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+    .corner-deco.tr { top: 0; right: 0; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+    .corner-deco.bl { bottom: 0; left: 0; border-bottom: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+    .corner-deco.br { bottom: 0; right: 0; border-bottom: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+
+    /* NOISE TEXTURE */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.02;
+      pointer-events: none;
+      z-index: 9997;
+    }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .section { padding: 80px 24px; }
+      .about-grid, .tech-inner { grid-template-columns: 1fr; gap: 40px; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .stats-inner { flex-direction: column; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .timeline-section { padding: 80px 24px; }
+      .timeline::before { left: 20px; }
+      .t-item, .t-item:nth-child(even) { flex-direction: column; padding-left: 50px; }
+      .t-dot { left: 20px; }
+      .t-item:nth-child(even) .t-content { text-align: left; }
+      .t-spacer { display: none; }
+      footer { flex-direction: column; gap: 16px; text-align: center; }
     }
   </style>
 </head>
 <body>
 
-  <nav id="navbar">
-    <div class="container nav-inner">
-      <a href="index.html" class="nav-logo">Sanjay<span>Fitness</span></a>
-      <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="about.html" class="active" style="color: var(--accent);">About Us</a>
-        <a href="index.html#services">Services</a>
-        <a href="index.html#pricing">Memberships</a>
-        <a href="index.html#contact">Contact</a>
-      </div>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- NAV -->
+  <nav>
+    <a href="index.html" class="nav-logo">Sanjay<span>Fitness</span></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#pricing">Memberships</a>
+      <a href="index.html#contact">Contact</a>
     </div>
   </nav>
 
-  <header class="page-hero">
-    <div class="container">
-      <span class="section-tag">Engineered for Excellence</span>
-      <h1 class="section-title">Beyond the <span class="accent-word">Iron</span></h1>
-      <p style="color: var(--muted); margin-top: 10px;">Redefining the standard of human performance in Huzurnagar.</p>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="scanline"></div>
+    <div class="ring-container">
+      <div class="ring">
+        <div class="ring-face"></div>
+        <div class="ring-face"></div>
+        <div class="ring-face"></div>
+      </div>
+      <div class="ring-inner">
+        <div class="ring-face"></div>
+        <div class="ring-face"></div>
+      </div>
     </div>
-  </header>
+    <div class="hero-content">
+      <div class="hero-tag">// Engineered for Excellence · Est. 2026</div>
+      <h1 class="hero-title">
+        <span>Beyond</span>
+        <span class="accent glitch" data-text="The Iron">The Iron</span>
+      </h1>
+      <p class="hero-sub">Redefining Human Performance · Huzurnagar</p>
+    </div>
+    <div class="scroll-cta">
+      <span>Scroll to Explore</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
 
-  <main class="about-page-content">
-    <div class="container">
+  <!-- STATS STRIP -->
+  <section class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item reveal">
+        <span class="stat-num" data-target="500">000</span>
+        <div class="stat-label">Members Trained</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-num" data-target="12">00</span>
+        <div class="stat-label">Elite Programs</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-num" data-target="5">0</span>
+        <div class="stat-label">State Medals</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-num" data-target="100">000</span>
+        <div class="stat-label">% Commitment</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <main>
+    <section class="section">
       <div class="about-grid">
-        
         <div class="about-left">
-          <h2 class="section-title" style="font-size: 2rem; margin-bottom: 20px;">The Future of <span class="accent-word">Elite Training</span></h2>
-          <p class="about-desc">
-            Sanjay Fitness Centre was not built to be another gym—it was engineered to be a <strong>Performance Laboratory</strong>. Founded by state strength medalist <strong>Sanjay Kumar</strong>, our facility serves as the nexus where raw intensity meets data-driven biomechanics.
+          <span class="section-tag reveal">// Origin Protocol</span>
+          <h2 class="section-title reveal reveal-delay-1">The Future of <span class="accent-word">Elite Training</span></h2>
+          <p class="about-desc reveal reveal-delay-2">
+            Sanjay Fitness Centre was not built to be another gym — it was engineered to be a <strong>Performance Laboratory</strong>. Founded by state strength medalist <strong>Sanjay Kumar</strong>, our facility serves as the nexus where raw intensity meets data-driven biomechanics.
           </p>
-          <p class="about-desc">
+          <p class="about-desc reveal reveal-delay-3">
             We reject the "one-size-fits-all" model. Our philosophy integrates advanced kinesiology with high-tension training protocols, ensuring that every movement is optimized for muscle recruitment and structural longevity.
           </p>
-          
-          <div class="vision-card">
-            <h4 style="color: var(--accent); margin-bottom: 10px;">THE VISION</h4>
-            <p style="font-style: italic;">"My goal is simple: to create an environment where the next generation of athletes is forged. We don't just train bodies; we architect human potential through rigorous, disciplined, and scientifically backed training systems." — <strong>Sanjay Kumar</strong></p>
+          <div class="vision-block reveal">
+            <div class="vision-label">// The Vision Statement</div>
+            <p class="vision-quote">"My goal is simple: to create an environment where the next generation of athletes is forged. We don't just train bodies — we architect human potential through rigorous, disciplined, and scientifically backed training systems."</p>
+            <div class="vision-author">— Sanjay Kumar, Founder</div>
           </div>
-          
-          <div style="margin-top: 30px;">
-            <a href="index.html#pricing" class="btn btn-primary">Join The Elite</a>
-          </div>
+          <a href="index.html#pricing" class="btn-primary reveal">Join The Elite →</a>
         </div>
 
-        <div class="about-right">
-          <div class="about-visual">
-            <img src="assets/images/sanjay.jpeg" alt="Sanjay Kumar - Founder" class="about-owner-img" />
-            <div class="about-visual-content">
-              <div class="av-badge">Founder & Lead Performance Coach</div>
-              <div class="av-title">Sanjay<br>Kumar</div>
-              <div class="av-sub">State Strength Medalist</div>
+        <div class="about-right reveal reveal-delay-2">
+          <div class="founder-3d-wrap" id="founderWrap">
+            <div class="founder-card" id="founderCard">
+              <div class="founder-card-inner">
+                <div class="corner-deco tl"></div>
+                <div class="corner-deco tr"></div>
+                <div class="corner-deco bl"></div>
+                <div class="corner-deco br"></div>
+                <div class="holo-tag">◈ VERIFIED ATHLETE</div>
+                <img src="assets/images/sanjay.jpeg" alt="Sanjay Kumar" class="founder-img" onerror="this.style.cssText='width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#0d0d18,#1a0a00);display:flex;align-items:center;justify-content:center;'"/>
+                <div class="founder-card-overlay">
+                  <div class="founder-badge">Founder & Lead Performance Coach</div>
+                  <div class="founder-name">Sanjay Kumar</div>
+                  <div class="founder-title">State Strength Medalist · Performance Architect</div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="about-floater">
-            <div class="num">EST.</div>
-            <div class="lbl">2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHILOSOPHY PILLARS -->
+    <section class="section philosophy-section">
+      <div class="philosophy-inner">
+        <div class="philo-header">
+          <span class="section-tag reveal">// Core Protocols</span>
+          <h2 class="section-title reveal reveal-delay-1">Training <span class="accent-word">Philosophy</span></h2>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar reveal">
+            <div class="pillar-num">01</div>
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <div class="pillar-title">Biomechanics First</div>
+            <p class="pillar-desc">Every rep is engineered. We analyze movement patterns, joint loading, and muscle recruitment data to build perfect form before progressive overload.</p>
+            <div class="pillar-line"></div>
+          </div>
+          <div class="pillar reveal reveal-delay-1">
+            <div class="pillar-num">02</div>
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="pillar-title">Periodized Protocols</div>
+            <p class="pillar-desc">No random workouts. Each program runs in structured cycles — accumulation, intensification, and realization — backed by sports science research.</p>
+            <div class="pillar-line"></div>
+          </div>
+          <div class="pillar reveal reveal-delay-2">
+            <div class="pillar-num">03</div>
+            <div class="pillar-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div class="pillar-title">Performance Tracking</div>
+            <p class="pillar-desc">Progress is measured, not guessed. We track velocity, volume, intensity, and recovery metrics to ensure you are always training at optimal capacity.</p>
+            <div class="pillar-line"></div>
           </div>
         </div>
-
       </div>
-    </div>
+    </section>
+
+    <!-- TECHNICAL CAPABILITIES -->
+    <section class="section tech-section">
+      <div class="tech-inner">
+        <div>
+          <span class="section-tag reveal">// Performance Metrics</span>
+          <h2 class="section-title tech-header reveal reveal-delay-1">What We <span class="accent-word">Deliver</span></h2>
+          <div id="specRows">
+            <div class="spec-row reveal">
+              <div class="spec-label">Strength Gain</div>
+              <div class="spec-bar-wrap"><div class="spec-bar" data-width="92"></div></div>
+              <div class="spec-val">92%</div>
+            </div>
+            <div class="spec-row reveal reveal-delay-1">
+              <div class="spec-label">Body Recomp</div>
+              <div class="spec-bar-wrap"><div class="spec-bar" data-width="88"></div></div>
+              <div class="spec-val">88%</div>
+            </div>
+            <div class="spec-row reveal reveal-delay-2">
+              <div class="spec-label">Athletic Speed</div>
+              <div class="spec-bar-wrap"><div class="spec-bar" data-width="79"></div></div>
+              <div class="spec-val">79%</div>
+            </div>
+            <div class="spec-row reveal reveal-delay-3">
+              <div class="spec-label">Member Retention</div>
+              <div class="spec-bar-wrap"><div class="spec-bar" data-width="96"></div></div>
+              <div class="spec-val">96%</div>
+            </div>
+            <div class="spec-row reveal reveal-delay-4">
+              <div class="spec-label">Program Success</div>
+              <div class="spec-bar-wrap"><div class="spec-bar" data-width="94"></div></div>
+              <div class="spec-val">94%</div>
+            </div>
+          </div>
+        </div>
+        <div class="holo-display reveal reveal-delay-2">
+          <div class="holo-box">
+            <div class="scan-overlay"></div>
+            <div style="font-family:'Share Tech Mono',monospace;font-size:0.65rem;letter-spacing:3px;color:var(--accent);margin-bottom:24px;">◈ FACILITY MATRIX</div>
+            <div class="holo-grid">
+              <div class="holo-cell">
+                <div class="holo-cell-num">24/7</div>
+                <div class="holo-cell-label">Access Hours</div>
+              </div>
+              <div class="holo-cell">
+                <div class="holo-cell-num">5K+</div>
+                <div class="holo-cell-label">Sq.ft. Floor</div>
+              </div>
+              <div class="holo-cell">
+                <div class="holo-cell-num">50+</div>
+                <div class="holo-cell-label">Equipment Units</div>
+              </div>
+              <div class="holo-cell">
+                <div class="holo-cell-num">3</div>
+                <div class="holo-cell-label">Training Zones</div>
+              </div>
+            </div>
+            <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);font-family:'Share Tech Mono',monospace;font-size:0.6rem;color:var(--muted);letter-spacing:2px;">
+              HUZURNAGAR · TELANGANA · INDIA
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline-section">
+      <div class="timeline-header">
+        <span class="section-tag reveal">// System Log</span>
+        <h2 class="section-title reveal reveal-delay-1">The <span class="accent-word">Journey</span></h2>
+      </div>
+      <div class="timeline">
+        <div class="t-item reveal">
+          <div class="t-content">
+            <div class="t-year">2020</div>
+            <div class="t-title">The First Lift</div>
+            <p class="t-desc">Sanjay Kumar begins his competitive strength career, placing in regional championships and discovering the gap between standard fitness coaching and elite performance science.</p>
+          </div>
+          <div class="t-dot"></div>
+          <div class="t-spacer"></div>
+        </div>
+        <div class="t-item reveal reveal-delay-1">
+          <div class="t-spacer"></div>
+          <div class="t-dot"></div>
+          <div class="t-content">
+            <div class="t-year">2023</div>
+            <div class="t-title">State Medalist</div>
+            <p class="t-desc">Captures state-level strength medal, validating the training methodology developed through years of research into kinesiology and periodization science.</p>
+          </div>
+        </div>
+        <div class="t-item reveal reveal-delay-2">
+          <div class="t-content">
+            <div class="t-year">2025</div>
+            <div class="t-title">Blueprint Phase</div>
+            <p class="t-desc">Planning and design of Sanjay Fitness Centre begins — a facility engineered not as a commercial gym, but as a dedicated performance laboratory for serious athletes.</p>
+          </div>
+          <div class="t-dot"></div>
+          <div class="t-spacer"></div>
+        </div>
+        <div class="t-item reveal reveal-delay-3">
+          <div class="t-spacer"></div>
+          <div class="t-dot"></div>
+          <div class="t-content">
+            <div class="t-year">2026</div>
+            <div class="t-title">Doors Open</div>
+            <p class="t-desc">Sanjay Fitness Centre launches in Huzurnagar. The next generation of elite athletes now has their laboratory. The future starts here.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer id="contact">
-    <div class="container footer-bottom">
-      <p>&copy; 2026 Sanjay Fitness Centre. All Rights Reserved.</p>
-      <div class="footer-bottom-links">
-        <a href="index.html">Back to Home</a>
-      </div>
+  <!-- AWARDS SECTION -->
+  <section class="awards-section">
+    <div class="awards-header">
+      <div class="awards-count-badge">◈ CHAMPIONSHIP RECORD — 10 AWARDS</div>
+      <span class="section-tag reveal">// Trophy Vault</span>
+      <h2 class="section-title reveal reveal-delay-1">Medals &amp; <span class="accent-word">Championships</span></h2>
     </div>
+
+    <div class="awards-grid">
+
+      <!-- AWARD 1: Champion of Champion – TABBA 54th 2026 -->
+      <div class="award-card reveal">
+        <div class="award-scan"></div>
+        <span class="award-rank gold">Champion of Champions</span>
+        <div class="award-photo-wrap">
+          <img src="assets/images/awards.jpg" alt="TABBA 54th Tamilnadu Championship 2026 – Champion of Champions Trophy"
+               class="award-photo" style="object-position:40% top;" />
+        </div>
+        <div class="award-info">
+          <div class="award-year">// 2026</div>
+          <div class="award-title">54th Junior Tamilnadu Body Building &amp; Physique Sports Championship</div>
+          <div class="award-meta">
+            <span class="highlight">WINNER — Champion of Champion</span>
+            <span>Tamilnadu Amateur Body Building Association (TABBA)</span>
+            <span>Sponsored by ELITE Group of Schools</span>
+            <span>Organised by First Fit Zone Gym, Chennai</span>
+            <span>Date: 29 January 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWARD 2: 1st Place – TABBA 54th 2026 (right-side trophy) -->
+      <div class="award-card reveal reveal-delay-1">
+        <div class="award-scan"></div>
+        <span class="award-rank gold">1st Place</span>
+        <div class="award-photo-wrap">
+          <img src="assets/images/awards.jpg" alt="TABBA 54th Tamilnadu Championship 2026 – 1st Place Trophy"
+               class="award-photo" style="object-position:75% top;" />
+        </div>
+        <div class="award-info">
+          <div class="award-year">// 2026</div>
+          <div class="award-title">54th Junior Tamilnadu Body Building &amp; Physique Sports Championship</div>
+          <div class="award-meta">
+            <span class="highlight">1st Place</span>
+            <span>Tamilnadu Amateur Body Building Association (TABBA)</span>
+            <span>Sponsored by ELITE Group of Schools</span>
+            <span>Organised by First Fit Zone Gym, Chennai</span>
+            <span>Date: 29 January 2026</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWARD 3: Mr. Chennai District 2023 – 3rd Prize -->
+      <div class="award-card reveal reveal-delay-2">
+        <div class="award-scan"></div>
+        <span class="award-rank bronze">3rd Prize</span>
+        <div class="award-photo-wrap">
+          <img src="assets/images/awards.jpg" alt="Chennai District Amateur Body Building 2023 – 3rd Prize"
+               class="award-photo" style="object-position:5% top;" />
+        </div>
+        <div class="award-info">
+          <div class="award-year">// 2023</div>
+          <div class="award-title">Mr. Chennai — District Level Body Building Competition</div>
+          <div class="award-meta">
+            <span class="highlight">3rd Prize</span>
+            <span>Chennai District Amateur Body Building Association</span>
+            <span>Venue: Maraimalai Adigalar Govt Hr Sec School, Tambaram</span>
+            <span>Date: 26.01.2023</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWARD 4: Mr. Sportex Classic India – 2nd Prize (awards.jpg right) -->
+      <div class="award-card reveal">
+        <div class="award-scan"></div>
+        <span class="award-rank silver">2nd Prize</span>
+        <div class="award-photo-wrap">
+          <img src="assets/images/awards.jpg" alt="Mr. Sportex Classic India – 6th NITEX Sportexpo 2nd Prize"
+               class="award-photo" style="object-position:95% top;" />
+        </div>
+        <div class="award-info">
+          <div class="award-year">// 2023</div>
+          <div class="award-title">Mr. Sportex Classic India — 6th NITEX Sportexpo Body Building</div>
+          <div class="award-meta">
+            <span class="highlight">2nd Prize</span>
+            <span>NITEX Sportexpo Classic India</span>
+            <span>Date: 27-08-2023</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWARD 5: Mr. Chennai Association Meet 2025 – 3rd Prize (awards.jpg, left-center) -->
+      <div class="award-card reveal reveal-delay-1">
+        <div class="award-scan"></div>
+        <span class="award-rank bronze">3rd Prize</span>
+        <div class="award-photo-wrap">
+          <img src="assets/images/awards.jpg" alt="Mr. Chennai Association Meet 2025 – 3rd Prize"
+               class="award-photo" style="object-position:22% top;" />
+        </div>
+        <div class="award-info">
+          <div class="award-year">// 2025</div>
+          <div class="award-title">Mr. Chennai — Association Meet 2025</div>
+          <div class="award-meta">
+            <span class="highlight">3rd Prize</span>
+            <span>Chennai District Amateur Body Building Association (YABBA)</span>
+            <span>Venue: Maraimalai Adigalar Govt Hr Sec School, Tambaram</span>
+            <span>Date: 26.01.2025</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWARD 6: Open Bodybuilding Mr. Legend Shadnagar (awards2.jpg left) -->
+      <div class="award-card reveal reveal-delay-2">
+        <div class="award-scan"></div>
+        <span class="award-rank place">Participant</span>
+        <div class="award-photo-wrap">
+          <img src="assets/images/awards2.jpg" alt="Open Bodybuilding & Men's Physique – Mr. Legend Shadnagar"
+               class="award-photo" style="object-position:5% top;" />
+        </div>
+        <div class="award-info">
+          <div class="award-year">// 2023</div>
+          <div class="award-title">Open Bodybuilding &amp; Men's Physique — Mr. Legend Shadnagar</div>
+          <div class="award-meta">
+            <span class="highlight">SBBA — South Asian Bodybuilding &amp; Physique Federation</span>
+            <span>President: Habeebullah | General Secretary: Abdul Khader</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWARD 7: 16th Junior Bodybuilding Championship 2026 – 4th Place (awards2.jpg center) -->
+      <div class="award-card reveal">
+        <div class="award-scan"></div>
+        <span class="award-rank place">4th Place</span>
+        <div class="award-photo-wrap">
+          <img src="assets/images/awards2.jpg" alt="16th Junior Bodybuilding & Physique Championship 2026"
+               class="award-photo" style="object-position:38% top;" />
+        </div>
+        <div class="award-info">
+          <div class="award-year">// 2026</div>
+          <div class="award-title">16th Junior Bodybuilding &amp; Physique Sports Championship 2026</div>
+          <div class="award-meta">
+            <span class="highlight">4th Place — Men's Junior (ABV 75 kg)</span>
+            <span>Bihar Body Builders Federation</span>
+            <span>Affiliated: India Bodybuilding &amp; Physique Sports Federation</span>
+            <span>Organised by Telangana Body Builder's Physique Sports Association</span>
+            <span>Karimnagar District Bodybuilding Association</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWARD 8: GM Trophy – Mr. Chengai Open Meet 2025 – 1st Prize (awards2.jpg right-center) -->
+      <div class="award-card reveal reveal-delay-1">
+        <div class="award-scan"></div>
+        <span class="award-rank gold">1st Prize</span>
+        <div class="award-photo-wrap">
+          <img src="assets/images/awards2.jpg" alt="GM Trophy – Mr. Chengai Open Meet 2025 – 1st Prize"
+               class="award-photo" style="object-position:65% top;" />
+        </div>
+        <div class="award-info">
+          <div class="award-year">// 2025</div>
+          <div class="award-title">GM Trophy — Mr. Chengai Open Meet 2025</div>
+          <div class="award-meta">
+            <span class="highlight">1st Prize</span>
+            <span>Chennai District Amateur Body Building Association</span>
+            <span>District Level Body Building Competition</span>
+            <span>Date: 23.03.2025</span>
+            <span>Venue: Chromepet Cultural Academy, Radha Nagar, Chennai</span>
+            <span>Organised by: GYMOHM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AWARD 9: Mr. Sportex Classic India 3rd Prize (awards2.jpg far right) -->
+      <div class="award-card reveal reveal-delay-2">
+        <div class="award-scan"></div>
+        <span class="award-rank bronze">3rd Prize</span>
+        <div class="award-photo-wrap">
+          <img src="assets/images/awards2.jpg" alt="Mr. Sportex Classic India NITEX 2023 – 3rd Prize"
+               class="award-photo" style="object-position:95% top;" />
+        </div>
+        <div class="award-info">
+          <div class="award-year">// 2023</div>
+          <div class="award-title">Mr. Sportex Classic India — NITEX Sportexpo Body Building</div>
+          <div class="award-meta">
+            <span class="highlight">3rd Prize</span>
+            <span>NITEX Sportexpo Classic India</span>
+            <span>Date: 27-08-2023</span>
+          </div>
+        </div>
+      </div>
+
+      
+
+    </div><!-- /awards-grid -->
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-copy">© 2026 SANJAY FITNESS CENTRE · ALL RIGHTS RESERVED</div>
+    <a href="index.html" class="footer-link">← BACK TO HOME</a>
   </footer>
 
+  <script>
+    // ─── CUSTOM CURSOR ────────────────────────────────────────
+    const cursor = document.getElementById('cursor');
+    const trail  = document.getElementById('cursorTrail');
+    let mx = 0, my = 0, tx = 0, ty = 0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx - 6 + 'px';
+      cursor.style.top  = my - 6 + 'px';
+    });
+    function animTrail() {
+      tx += (mx - tx) * 0.15;
+      ty += (my - ty) * 0.15;
+      trail.style.left = tx - 18 + 'px';
+      trail.style.top  = ty - 18 + 'px';
+      requestAnimationFrame(animTrail);
+    }
+    animTrail();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'scale(2)';
+        trail.style.transform = 'scale(1.5)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'scale(1)';
+        trail.style.transform = 'scale(1)';
+      });
+    });
+
+    // ─── PARTICLE CANVAS ─────────────────────────────────────
+    const canvas = document.getElementById('particle-canvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, particles = [];
+    function resize() {
+      W = canvas.width  = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function Particle() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.vx = (Math.random() - 0.5) * 0.4;
+      this.vy = (Math.random() - 0.5) * 0.4;
+      this.r  = Math.random() * 1.5 + 0.3;
+      this.a  = Math.random() * 0.6 + 0.2;
+    }
+    Particle.prototype.update = function() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < 0) this.x = W;
+      if (this.x > W) this.x = 0;
+      if (this.y < 0) this.y = H;
+      if (this.y > H) this.y = 0;
+    };
+
+    for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => p.update());
+      // draw connections
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < 120) {
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.strokeStyle = `rgba(255,77,0,${0.12 * (1 - dist/120)})`;
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+          }
+        }
+      }
+      // draw dots
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,77,0,${p.a})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // ─── 3D CARD TILT ────────────────────────────────────────
+    const wrap = document.getElementById('founderWrap');
+    const card = document.getElementById('founderCard');
+    if (wrap && card) {
+      wrap.addEventListener('mousemove', e => {
+        const r  = wrap.getBoundingClientRect();
+        const x  = (e.clientX - r.left) / r.width  - 0.5;
+        const y  = (e.clientY - r.top)  / r.height - 0.5;
+        card.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 12}deg)`;
+      });
+      wrap.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    // ─── SCROLL REVEAL ───────────────────────────────────────
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+
+    // ─── COUNTER ANIMATION ───────────────────────────────────
+    const statNums = document.querySelectorAll('.stat-num[data-target]');
+    const counterObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !e.target.dataset.done) {
+          e.target.dataset.done = 1;
+          const target = +e.target.dataset.target;
+          let current = 0;
+          const step  = target / 60;
+          const timer = setInterval(() => {
+            current = Math.min(current + step, target);
+            e.target.textContent = Math.floor(current);
+            if (current >= target) clearInterval(timer);
+          }, 16);
+        }
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(el => counterObs.observe(el));
+
+    // ─── SPEC BARS ───────────────────────────────────────────
+    const bars = document.querySelectorAll('.spec-bar');
+    const barObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.width = e.target.dataset.width + '%';
+        }
+      });
+    }, { threshold: 0.5 });
+    bars.forEach(b => barObs.observe(b));
+  </script>
 </body>
 </html>
